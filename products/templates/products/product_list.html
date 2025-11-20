@@ -1,0 +1,194 @@
+{% extends "products/base.html" %}
+{% block content %}
+<div class="container">
+    <h1>Our Products</h1>
+    
+   
+
+    <div class="product-grid">
+        {% for product in products %}
+        <div class="product">
+            {% if product.image %}
+                <a href="{% url 'product_detail' product.pk %}">
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                </a>
+            {% endif %}
+            <h3><a href="{% url 'product_detail' product.pk %}">{{ product.name }}</a></h3>
+            <p class="price">${{ product.price }}</p>
+            <p><strong>Category:</strong> {{ product.category.name }}</p>
+        </div>
+        {% empty %}
+        <div class="no-products">
+            <p>No products yet. <a href="/admin/">Add some in admin</a> or <a href="add-sample/">click here for samples</a>.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+.admin-links {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.admin-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 25px;
+    background: linear(135deg, #0066cc, #004499);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-family: 'Futura LT', Arial, sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 102, 204, 0.3);
+    border: 2px solid transparent;
+    min-width: 200px;
+    justify-content: center;
+}
+
+.admin-btn:hover {
+    background: linear(135deg, #0052a3, #003366);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 102, 204, 0.4);
+    text-decoration: none;
+    color: white;
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.admin-btn:active {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 15px rgba(0, 102, 204, 0.4);
+}
+
+.admin-btn span {
+    font-size: 1.2rem;
+    filter: brightness(1.2);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .admin-links {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .admin-btn {
+        width: 100%;
+        max-width: 300px;
+    }
+}
+
+@media (max-width: 480px) {
+    .admin-btn {
+        padding: 12px 20px;
+        font-size: 0.9rem;
+    }
+    
+    .admin-btn span {
+        font-size: 1.1rem;
+    }
+}
+
+/* Enhanced product grid styling */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.product {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    border: 1px solid #e1e5e9;
+    text-align: center;
+}
+
+.product:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.product img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    transition: transform 0.3s ease;
+}
+
+.product:hover img {
+    transform: scale(1.03);
+}
+
+.product h3 {
+    margin: 15px 0 10px;
+    font-family: 'Futura LT', Arial, sans-serif;
+    font-weight: 600;
+    font-size: 1.3rem;
+}
+
+.product h3 a {
+    color: #333;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.product h3 a:hover {
+    color: #0066cc;
+    text-decoration: none;
+}
+
+.price {
+    font-size: 1.5rem;
+    color: #2e8b57;
+    font-weight: 700;
+    margin: 10px 0;
+    font-family: 'Futura LT Bold', 'Futura LT', Arial, sans-serif;
+}
+
+.product p {
+    color: #666;
+    margin: 8px 0;
+    font-family: 'Futura LT', Arial, sans-serif;
+    font-weight: 400;
+}
+
+.product strong {
+    color: #333;
+    font-family: 'Futura LT Bold', 'Futura LT', Arial, sans-serif;
+    font-weight: 700;
+}
+
+.no-products {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 50px 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    font-family: 'Futura LT', Arial, sans-serif;
+}
+
+.no-products a {
+    color: #0066cc;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.no-products a:hover {
+    text-decoration: underline;
+}
+</style>
+{% endblock %}
